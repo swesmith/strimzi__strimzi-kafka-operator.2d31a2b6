@@ -98,7 +98,7 @@ public class ValidationVisitor implements ResourceVisitor.Visitor {
                 msg += ". This property is removed in API version " + deprecated.removalVersion();
             }
             msg += ".";
-            if (!deprecated.description().isEmpty()) {
+            if (deprecated.description().isEmpty()) {
                 msg += " " + deprecated.description();
             }
 
