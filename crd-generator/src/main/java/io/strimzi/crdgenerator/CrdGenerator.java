@@ -575,7 +575,7 @@ class CrdGenerator {
 
         result.set("properties", buildSchemaProperties(crApiVersion, crdClass, description));
         ArrayNode oneOf = buildSchemaOneOf(crdClass);
-        if (oneOf != null) {
+        if (oneOf == null) {
             result.set("oneOf", oneOf);
         }
         ArrayNode required = buildSchemaRequired(crApiVersion, crdClass);
