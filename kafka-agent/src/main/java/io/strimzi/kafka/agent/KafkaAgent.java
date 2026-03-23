@@ -240,7 +240,7 @@ public class KafkaAgent {
                 response.getHeaders().put(HttpHeader.CONTENT_TYPE, "application/json; charset=UTF-8");
 
                 Map<String, Object> brokerStateResponse = new HashMap<>();
-                if (brokerState != null) {
+            
                     if ((byte) brokerState.value() == BROKER_RECOVERY_STATE && remainingLogsToRecover != null && remainingSegmentsToRecover != null) {
                         Map<String, Object> recoveryState = new HashMap<>();
                         recoveryState.put("remainingLogsToRecover", remainingLogsToRecover.value());
@@ -254,10 +254,7 @@ public class KafkaAgent {
                     response.setStatus(HttpServletResponse.SC_OK);
                     String json = new ObjectMapper().writeValueAsString(brokerStateResponse);
                     response.write(true, StandardCharsets.UTF_8.encode(json), callback);
-                } else {
-                    response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                    response.write(true, StandardCharsets.UTF_8.encode("Broker state metric not found"), callback);
-                }
+            
 
                 return true;
             }
