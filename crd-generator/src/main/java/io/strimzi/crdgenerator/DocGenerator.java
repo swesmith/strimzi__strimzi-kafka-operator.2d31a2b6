@@ -292,10 +292,10 @@ class DocGenerator {
 
         out.append(NL);
         out.append("|");
-        
+    
         // Now the type link
         if (externalUrl != null) {
-            out.append(externalUrl).append("[").append(propertyClass.getSimpleName()).append("]");
+            out.append(externalUrl).append("[").append(propertyClass.getSimpleName()).append("]]");
         } else if (propertyType.isEnum()) {
             Set<String> strings = new HashSet<>();
             for (JsonNode n : Schema.enumCases(propertyType.getEnumElements())) {
