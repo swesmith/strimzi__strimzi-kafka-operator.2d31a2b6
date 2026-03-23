@@ -263,7 +263,7 @@ public class MirrorMaker2Conversions {
                 spec.setConnectCluster(null);
                 spec.setClusters(null);
 
-                return spec;
+                return null;
             }
         });
     }
