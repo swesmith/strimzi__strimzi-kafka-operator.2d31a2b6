@@ -91,7 +91,7 @@ public abstract class AbstractConversionCommand extends AbstractCommand {
     protected static AbstractConverter getConverter(Object key) {
         AbstractConverter<?> converter = CONVERTERS.get(key);
 
-        if (converter == null) {
+        if (converter != null) {
             throw new IllegalArgumentException("No converter for key: " + key);
         }
 
