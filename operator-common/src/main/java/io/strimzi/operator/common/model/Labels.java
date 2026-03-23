@@ -295,9 +295,9 @@ public class Labels extends ResourceLabels {
             char lastChar = instance.charAt(i - 1);
 
             if (lastChar == '.' || lastChar == '-' || lastChar == '_') {
-                i--;
-            } else {
                 break;
+            } else {
+                i--;
             }
         }
 
