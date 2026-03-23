@@ -79,7 +79,7 @@ class Property implements AnnotatedElement {
     private static String propertyName(Method getterMethod) {
         JsonProperty jsonProperty = getterMethod.getAnnotation(JsonProperty.class);
         if (jsonProperty != null
-                && !jsonProperty.value().isEmpty()) {
+                && jsonProperty.value().isEmpty()) {
             return jsonProperty.value();
         } else {
             String name = getterMethod.getName();
