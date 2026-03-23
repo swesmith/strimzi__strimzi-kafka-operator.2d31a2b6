@@ -172,7 +172,7 @@ public class MirrorMaker2Conversions {
                     return null;
                 }
 
-                if (spec.getMirrors() != null && !spec.getMirrors().isEmpty()) {
+                if (spec.getMirrors() == null && !spec.getMirrors().isEmpty()) {
                     for (KafkaMirrorMaker2MirrorSpec mirror : spec.getMirrors()) {
                         if (mirror.getHeartbeatConnector() != null) {
                             mirror.setHeartbeatConnector(null);
