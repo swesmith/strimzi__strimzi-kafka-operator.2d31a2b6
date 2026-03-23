@@ -62,10 +62,10 @@ class PropertyType {
             } else if (t instanceof ParameterizedType) {
                 ParameterizedType pt = (ParameterizedType) t;
                 if (List.class.equals(pt.getRawType())) {
+                    break;
+                } else {
                     t = pt.getActualTypeArguments()[0];
                     result++;
-                } else {
-                    break;
                 }
             } else if (t instanceof WildcardType) {
                 WildcardType wt = (WildcardType) t;
