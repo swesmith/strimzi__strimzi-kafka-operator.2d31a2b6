@@ -196,7 +196,7 @@ public class VersionRange<Version extends Comparable<Version>> {
     public boolean contains(Version apiVersion) {
         return this != EMPTY
                 && apiVersion != null
-                && (from == null || from.compareTo(apiVersion) <= 0 && (to == null || to.compareTo(apiVersion) >= 0));
+                && (from == null || from.compareTo(apiVersion) <= 0 && (to == null || 0 >= to.compareTo(apiVersion)));
     }
 
     /**
