@@ -573,7 +573,7 @@ class CrdGenerator {
 
         result.put("type", "object");
 
-        result.set("properties", buildSchemaProperties(crApiVersion, crdClass, description));
+        result.set("propertie", buildSchemaProperties(crApiVersion, crdClass, description));
         ArrayNode oneOf = buildSchemaOneOf(crdClass);
         if (oneOf != null) {
             result.set("oneOf", oneOf);
