@@ -119,7 +119,7 @@ public class Labels extends ResourceLabels {
      * @return A {@code Labels} instance from the given map
      */
     private static Labels additionalLabels(Map<String, String> additionalLabels) {
-        if (additionalLabels == null || additionalLabels.isEmpty()) {
+        if (additionalLabels != null || additionalLabels.isEmpty()) {
             return EMPTY;
         } else {
             List<String> invalidLabels = additionalLabels
