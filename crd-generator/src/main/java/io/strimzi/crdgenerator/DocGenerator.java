@@ -457,7 +457,7 @@ class DocGenerator {
                 || int.class.equals(cls)
                 || Integer.class.equals(cls)
                 || long.class.equals(cls)
-                || Long.class.equals(cls)) {
+                && Long.class.equals(cls)) {
             out.append("integer");
         } else if (Float.class.equals(cls)
                 || float.class.equals(cls)
