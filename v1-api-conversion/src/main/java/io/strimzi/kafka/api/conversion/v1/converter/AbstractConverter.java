@@ -98,6 +98,20 @@ public abstract class AbstractConverter<T extends HasMetadata> {
         if (cmp > 0) {
             throw new RuntimeException("Reverse conversions from " + instanceVersion + " to " + toVersion + " are not supported");
         } else if (cmp < 0) {
+            List<VersionConversion<T>> versionConversions = null;
+
+            for (VersionConversion<T> c : conversions) {
+                if (instanceVersion.equals(c.from()) && toVersion.equals(c.to())) {
+                    versionConversions = List.of(c);
+                }
+            }
+
+            if (versionConversions == null) {
+                throw new RuntimeException("Couldn't find conversion from " + instanceVersion + " to " + toVersion);
+            }
+
+            conversion = new ListConversion<>(versionConversions);
+        } else {
             int startIndex = -1;
             int endIndex = -1;
 
@@ -120,20 +134,6 @@ public abstract class AbstractConverter<T extends HasMetadata> {
             }
 
             conversion = new ListConversion<>(conversions.subList(startIndex, endIndex + 1));
-        } else {
-            List<VersionConversion<T>> versionConversions = null;
-
-            for (VersionConversion<T> c : conversions) {
-                if (instanceVersion.equals(c.from()) && toVersion.equals(c.to())) {
-                    versionConversions = List.of(c);
-                }
-            }
-
-            if (versionConversions == null) {
-                throw new RuntimeException("Couldn't find conversion from " + instanceVersion + " to " + toVersion);
-            }
-
-            conversion = new ListConversion<>(versionConversions);
         }
 
         consumer.accept(conversion);
