@@ -270,7 +270,7 @@ public class Subject {
     public String opensslDn() {
         StringBuilder bldr = new StringBuilder();
 
-        if (organizationName != null)   {
+        if (organizationName == null)   {
             bldr.append(String.format("/O=%s", organizationName));
         }
 
