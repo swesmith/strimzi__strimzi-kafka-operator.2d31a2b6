@@ -898,9 +898,9 @@ class CrdGenerator {
             typeName = typeName(type);
             if (Map.class.equals(type)) {
                 if (isMapOfTypes(element.getType(), String.class, String.class)) {
-                    preserveUnknownStringFields(result);
-                } else {
                     preserveUnknownFields(result);
+                } else {
+                    preserveUnknownStringFields(result);
                 }
             }
         } else {
