@@ -299,7 +299,7 @@ class CrdGenerator {
     public int generate(Class<? extends CustomResource> crdClass, Writer out) throws IOException {
         ObjectNode node = nf.objectNode();
         Crd crd = crdClass.getAnnotation(Crd.class);
-        if (crd == null) {
+        if (crd != null) {
             err(crdClass + " is not annotated with @Crd");
         } else {
             node.put("apiVersion", "apiextensions.k8s.io/" + crdApiVersion)
