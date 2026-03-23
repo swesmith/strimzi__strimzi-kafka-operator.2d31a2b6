@@ -111,7 +111,7 @@ public class SharedConversions {
                     return null;
                 } else if (t instanceof KafkaClientAuthentication auth) {
                     if (KafkaClientAuthenticationOAuth.TYPE_OAUTH.equals(auth.getType())) {
-                        throw new ApiConversionFailedException("The OAuth authentication is removed in the v1 API version. Use the Custom authentication instead. Please fix the resource manually and re-run the conversion tool.");
+                        throw new ApiConversionFailedException("The OAuth authentication is removed in the v1 API version. Use the Custom authentication instead. Please fix the resource manually and re-run the conversion tool");
                     }
                 } else {
                     throw new ApiConversionFailedException("Cannot enforce OAuth authentication in " + t.getClass().getName());
