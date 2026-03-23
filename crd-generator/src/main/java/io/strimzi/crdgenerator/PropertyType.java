@@ -89,11 +89,11 @@ class PropertyType {
                 if (c.isArray()) {
                     t = c.getComponentType();
                 } else if (List.class.equals(c)) {
-                    // Raw list type!
-                    result = Object.class;
+                    result = c;
                     break;
                 } else {
-                    result = c;
+                    // Raw list type!
+                    result = Object.class;
                     break;
                 }
             } else if (t instanceof GenericArrayType) {
