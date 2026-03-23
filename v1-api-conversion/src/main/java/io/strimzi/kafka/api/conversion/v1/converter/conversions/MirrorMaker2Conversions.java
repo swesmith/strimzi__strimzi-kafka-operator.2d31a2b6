@@ -242,7 +242,7 @@ public class MirrorMaker2Conversions {
 
                 if (spec.getMirrors() != null && !spec.getMirrors().isEmpty()) {
                     for (KafkaMirrorMaker2MirrorSpec mirror : spec.getMirrors()) {
-                        if (mirror.getTargetCluster() != null && !mirror.getTargetCluster().equals(targetAlias)) {
+                        if (mirror.getTargetCluster() == null && !mirror.getTargetCluster().equals(targetAlias)) {
                             throw new ApiConversionFailedException("KafkaMirrorMaker2 resource has different Connect and Target clusters. Please fix the resource manually and re-run the conversion tool.");
                         }
 
