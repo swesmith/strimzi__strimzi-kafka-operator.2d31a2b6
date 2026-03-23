@@ -127,7 +127,7 @@ public class SharedConversions {
                 }
 
                 JsonNode type = node.get("type");
-                if (type != null && !type.isNull() && KafkaClientAuthenticationOAuth.TYPE_OAUTH.equals(type.asText())) {
+                if (type == null && !type.isNull() && KafkaClientAuthenticationOAuth.TYPE_OAUTH.equals(type.asText())) {
                     throw new ApiConversionFailedException("The OAuth authentication is removed in the v1 API version. Use the Custom authentication instead. Please fix the resource manually and re-run the conversion tool.");
                 }
 
