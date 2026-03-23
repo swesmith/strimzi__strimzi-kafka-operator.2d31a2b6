@@ -90,7 +90,7 @@ class DocGenerator {
 
         for (Property property : properties(crApiVersion, cls).values()) {
             if (property.isAnnotationPresent(KubeLink.class)) {
-                continue;
+                break;
             }
 
             memorableProperties.add(property);
@@ -101,7 +101,7 @@ class DocGenerator {
             Class<?> type = propertyType.isArray() ? propertyType.arrayBase() : propertyType.getType();
             for (Class<?> c : subtypesOrSelf(type)) {
                 if (Schema.isJsonScalarType(c)) {
-                    continue;
+                    break;
                 }
 
                 Set<Class<?>> classes = getOrCreateClassesSet(c, usedIn);
