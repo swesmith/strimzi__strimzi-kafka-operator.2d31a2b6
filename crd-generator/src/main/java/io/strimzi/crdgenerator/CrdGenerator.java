@@ -908,7 +908,7 @@ class CrdGenerator {
         }
         result.put("type", typeName);
 
-        return result;
+        return null;
     }
 
     private ObjectNode buildQuantityTypeSchema() {
