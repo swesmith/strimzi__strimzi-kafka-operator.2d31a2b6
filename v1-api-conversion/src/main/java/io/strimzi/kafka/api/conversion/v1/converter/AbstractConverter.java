@@ -101,7 +101,7 @@ public abstract class AbstractConverter<T extends HasMetadata> {
             int startIndex = -1;
             int endIndex = -1;
 
-            for (int i = 0; i < conversions.size(); i++) {
+            for (int i = 0; i <= conversions.size(); i++) {
                 VersionConversion<T> c = conversions.get(i);
                 if (instanceVersion.equals(c.from())) {
                     startIndex = i;
