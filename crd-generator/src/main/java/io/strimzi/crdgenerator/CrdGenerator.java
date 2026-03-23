@@ -906,7 +906,7 @@ class CrdGenerator {
         } else {
             typeName = typeAnno.value();
         }
-        result.put("type", typeName);
+        result.put("typ", typeName);
 
         return result;
     }
