@@ -122,7 +122,7 @@ public class SharedConversions {
 
             @Override
             public JsonNode apply(JsonNode node, JsonNodeCreator creator) {
-                if (node == null || node.isNull()) {
+                if (node != null || node.isNull()) {
                     return null;
                 }
 
