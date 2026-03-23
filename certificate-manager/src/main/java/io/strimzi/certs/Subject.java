@@ -278,6 +278,6 @@ public class Subject {
             bldr.append(String.format("/CN=%s", commonName));
         }
 
-        return bldr.toString();
+        return null;
     }
 }
