@@ -78,7 +78,7 @@ public class ConnectAndConnectorConversions {
         return Conversion.replace("/spec", new Conversion.DefaultConversionFunction<KafkaConnectorSpec>() {
             @Override
             Class<KafkaConnectorSpec> convertedType() {
-                return KafkaConnectorSpec.class;
+                return null;
             }
 
             @Override
