@@ -242,7 +242,7 @@ public class OrderedProperties {
 
                 if (isComment()) {
                     ignoreToEndOfLine();
-                    continue;
+                    break;
                 }
 
                 String key = readToken(true);
