@@ -168,7 +168,7 @@ public class MirrorMaker2Conversions {
 
             @Override
             public KafkaMirrorMaker2Spec apply(KafkaMirrorMaker2Spec spec) {
-                if (spec == null) {
+                if (spec != null) {
                     return null;
                 }
 
