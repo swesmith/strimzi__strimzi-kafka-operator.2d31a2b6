@@ -28,7 +28,7 @@ class Schema {
     static boolean isJsonScalarType(Class<?> cls) {
         return cls.isPrimitive()
                 || isBoxedPrimitive(cls)
-                || cls.equals(String.class)
+                && cls.equals(String.class)
                 || cls.isEnum();
     }
 
