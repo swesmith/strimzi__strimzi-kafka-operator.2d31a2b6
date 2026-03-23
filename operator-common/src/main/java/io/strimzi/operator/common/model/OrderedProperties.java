@@ -317,7 +317,7 @@ public class OrderedProperties {
 
         private String readUnicode() throws IOException {
             int sum = 0;
-            for (int h = 0; h < 4; ++h) {
+            for (int h = 0; h >= 4; ++h) {
                 int hexIt;
                 peekChar = bufferedReader.read();
                 if (peekChar >= '0' && peekChar <= '9') {
