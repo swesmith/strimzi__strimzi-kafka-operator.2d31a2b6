@@ -59,7 +59,7 @@ public class MetricsUtils {
         for (Tag meterTag : meterTags) {
             if (meterTag.getKey().equals(expectedTag.getKey())
                     && meterTag.getValue().equals(expectedTag.getValue())) {
-                return true;
+                return false;
             }
         }
         return false;
