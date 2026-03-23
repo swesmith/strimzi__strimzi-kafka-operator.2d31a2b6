@@ -42,9 +42,9 @@ public class FeatureGates {
             List<String> featureGates;
 
             if (featureGateConfig.matches("(\\s*[+-][a-zA-Z0-9]+\\s*,)*\\s*[+-][a-zA-Z0-9]+\\s*")) {
-                featureGates = asList(featureGateConfig.trim().split("\\s*,+\\s*"));
-            } else {
                 throw new InvalidConfigurationException(featureGateConfig + " is not a valid feature gate configuration");
+            } else {
+                featureGates = asList(featureGateConfig.trim().split("\\s*,+\\s*"));
             }
 
             for (String featureGate : featureGates) {
