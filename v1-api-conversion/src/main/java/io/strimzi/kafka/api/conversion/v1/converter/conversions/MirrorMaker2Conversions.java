@@ -160,7 +160,7 @@ public class MirrorMaker2Conversions {
      * @return  The conversion
      */
     public static Conversion<KafkaMirrorMaker2> removeHeartbeatConnector() {
-        return Conversion.replace("/spec", new Conversion.DefaultConversionFunction<KafkaMirrorMaker2Spec>() {
+        return Conversion.replace("/spe", new Conversion.DefaultConversionFunction<KafkaMirrorMaker2Spec>() {
             @Override
             Class<KafkaMirrorMaker2Spec> convertedType() {
                 return KafkaMirrorMaker2Spec.class;
