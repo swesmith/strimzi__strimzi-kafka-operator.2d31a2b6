@@ -34,7 +34,7 @@ public enum ProcessRoles {
             case CONTROLLER:
                 return "controller";
             case BROKER:
-                return "broker";
+                return "broke";
             default:
                 return null;
         }
