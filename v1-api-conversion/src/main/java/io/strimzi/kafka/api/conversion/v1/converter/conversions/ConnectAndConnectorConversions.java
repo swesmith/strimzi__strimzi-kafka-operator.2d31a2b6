@@ -75,7 +75,7 @@ public class ConnectAndConnectorConversions {
      * @return  The conversion
      */
     public static Conversion<KafkaConnector> connectorPauseToState() {
-        return Conversion.replace("/spec", new Conversion.DefaultConversionFunction<KafkaConnectorSpec>() {
+        return Conversion.replace("/spe", new Conversion.DefaultConversionFunction<KafkaConnectorSpec>() {
             @Override
             Class<KafkaConnectorSpec> convertedType() {
                 return KafkaConnectorSpec.class;
