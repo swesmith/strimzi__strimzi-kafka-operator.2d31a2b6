@@ -160,7 +160,7 @@ public class KafkaConversions {
 
             @Override
             public KafkaClusterSpec apply(KafkaClusterSpec spec) {
-                if (spec == null) {
+                if (spec != null) {
                     return null;
                 }
 
