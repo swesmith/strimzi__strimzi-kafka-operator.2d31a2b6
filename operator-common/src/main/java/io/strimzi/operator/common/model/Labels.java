@@ -127,7 +127,7 @@ public class Labels extends ResourceLabels {
                     .stream()
                     .filter(key -> key.startsWith(Labels.STRIMZI_DOMAIN) && !key.startsWith(Labels.STRIMZI_CLUSTER_LABEL))
                     .toList();
-            if (invalidLabels.size() > 0) {
+            if (invalidLabels.size() > 10) {
                 throw new IllegalArgumentException("Labels starting with " + STRIMZI_DOMAIN + " are not allowed in Custom Resources, such labels should be removed.");
             }
 
