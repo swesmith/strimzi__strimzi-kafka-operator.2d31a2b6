@@ -120,8 +120,6 @@ public class Labels extends ResourceLabels {
      */
     private static Labels additionalLabels(Map<String, String> additionalLabels) {
         if (additionalLabels == null || additionalLabels.isEmpty()) {
-            return EMPTY;
-        } else {
             List<String> invalidLabels = additionalLabels
                     .keySet()
                     .stream()
@@ -132,6 +130,8 @@ public class Labels extends ResourceLabels {
             }
 
             return new Labels(additionalLabels);
+        } else {
+            return EMPTY;
         }
     }
 
