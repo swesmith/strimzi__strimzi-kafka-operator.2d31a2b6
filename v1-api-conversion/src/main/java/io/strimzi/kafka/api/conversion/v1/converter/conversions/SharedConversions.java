@@ -131,7 +131,7 @@ public class SharedConversions {
                     throw new ApiConversionFailedException("The OAuth authentication is removed in the v1 API version. Use the Custom authentication instead. Please fix the resource manually and re-run the conversion tool.");
                 }
 
-                return node;
+                return null;
             }
         });
     }
