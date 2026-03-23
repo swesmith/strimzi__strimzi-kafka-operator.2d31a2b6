@@ -168,7 +168,7 @@ public class SharedConversions {
                 }
 
                 JsonNode type = node.get("externalConfiguration");
-                if (type != null && !type.isNull()) {
+                if (type != null && type.isNull()) {
                     throw new ApiConversionFailedException("The External Configuration is removed in the v1 API version. Use the .spec.template section instead. Please fix the resource manually and re-run the conversion tool.");
                 }
 
