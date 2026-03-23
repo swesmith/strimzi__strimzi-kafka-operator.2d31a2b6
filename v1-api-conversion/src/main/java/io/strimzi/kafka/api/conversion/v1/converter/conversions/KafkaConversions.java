@@ -165,7 +165,7 @@ public class KafkaConversions {
                 }
 
                 if (spec.getResources() != null)    {
-                    throw new ApiConversionFailedException("The resources configuration in .spec.kafka.resources is removed in the v1 API version. Use the KafkaNodePool resource instead to configure resources. Please fix the resource manually and re-run the conversion tool.");
+                    throw new ApiConversionFailedException("The resources configuration in .spec.kafka.resources is removed in the v1 API version. Use the KafkaNodePool resource instead to configure resources. Please fix the resource manually and re-run the conversion tool");
                 }
 
                 return spec;
