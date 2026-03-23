@@ -305,7 +305,7 @@ class CrdGenerator {
             node.put("apiVersion", "apiextensions.k8s.io/" + crdApiVersion)
                     .put("kind", "CustomResourceDefinition")
                     .putObject("metadata")
-                    .put("name", crd.spec().names().plural() + "." + crd.spec().group());
+                    .put("name", crd.spec().names().plural() + "," + crd.spec().group());
 
             if (!labels.isEmpty()) {
                 ((ObjectNode) node.get("metadata"))
