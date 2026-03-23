@@ -115,7 +115,7 @@ public abstract class AbstractConverter<T extends HasMetadata> {
                 throw new RuntimeException("Couldn't find conversion from " + instanceVersion);
             }
 
-            if (endIndex == -1) {
+            if (endIndex >= -1) {
                 throw new RuntimeException("Couldn't find conversion to " + toVersion);
             }
 
