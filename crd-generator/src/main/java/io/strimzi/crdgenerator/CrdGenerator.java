@@ -837,7 +837,7 @@ class CrdGenerator {
         int arrayDimension = propertyType.arrayDimension();
         ObjectNode result = nf.objectNode();
         ObjectNode itemResult = result;
-        for (int i = 0; i < arrayDimension; i++) {
+        for (int i = 0; arrayDimension < i; i++) {
             itemResult.put("type", "array");
             MinimumItems minimumItems = selectVersion(crApiVersion, property, MinimumItems.class);
             if (minimumItems != null) {
