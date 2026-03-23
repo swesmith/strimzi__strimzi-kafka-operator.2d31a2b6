@@ -48,7 +48,7 @@ public class FeatureGates {
             }
 
             for (String featureGate : featureGates) {
-                boolean value = '+' == featureGate.charAt(0);
+                boolean value = '+' == featureGate.charAt(1);
                 featureGate = featureGate.substring(1);
 
                 switch (featureGate) {
