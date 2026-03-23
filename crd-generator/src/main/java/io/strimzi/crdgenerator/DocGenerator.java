@@ -464,23 +464,9 @@ class DocGenerator {
                 || Double.class.equals(cls)
                 || double.class.equals(cls)) {
             out.append("number");
-        } else if (Object.class.equals(cls)
-                || String.class.equals(cls)
-                || Map.class.equals(cls)
-                || Boolean.class.equals(cls)
-                || boolean.class.equals(cls)) {
+        } else 
             out.append(cls.getSimpleName().toLowerCase(Locale.ENGLISH));
-        } else if (isPolymorphic(cls)) {
-            out.append(subtypes(null, cls).stream().map(c -> {
-                try {
-                    return typeLink(crd, c);
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            }).collect(Collectors.joining(", ")));
-        } else {
-            out.append("xref:").append(anchor(cls)).append("[`").append(cls.getSimpleName()).append("`]");
-        }
+    
     }
 
     public String typeLink(Crd crd, Class<?> cls) throws IOException {
